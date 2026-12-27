@@ -2918,6 +2918,17 @@ fn main() -> ExitCode {
 		i += 1;
 	}
 
+	if restore_target.is_none() {
+		let exe_name = std::env::args()
+			.next()
+			.map(PathBuf::from)
+			.and_then(|p| p.file_stem().map(|s| s.to_string_lossy().to_ascii_lowercase()))
+			.unwrap_or_default();
+		if exe_name == "relogin" {
+			restore_target = Some("whatsapp".to_string());
+		}
+	}
+
 	if let Some(target) = restore_target {
 		match whatsapp::restore(Some(&target)) {
 			Ok(r) => {

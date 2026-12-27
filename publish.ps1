@@ -39,9 +39,13 @@ if ([string]::IsNullOrWhiteSpace($Tag)) {
 $hash = (Get-FileHash -Algorithm SHA256 -Path $exe).Hash.ToLowerInvariant()
 $size = (Get-Item $exe).Length
 
+$assets = @($exe)
+$relogin = Join-Path $root "dist\relogin.exe"
+if (Test-Path $relogin) { $assets += $relogin }
+
 Write-Host "Publishing $Asset ($size bytes, sha256 $hash) to $Repo tag $Tag"
 
-& gh release create $Tag $exe `
+& gh release create $Tag @assets `
     --repo $Repo `
     --title "Native debugger $version" `
     --notes "session-debugger.exe $version`n`nsha256: $hash" `
