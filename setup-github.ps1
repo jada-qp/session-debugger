@@ -71,7 +71,7 @@ $loader = Join-Path $modRoot "src\client\java\com\example\template\client\loader
 if (Test-Path $loader) {
     $text = Get-Content $loader -Raw
     $text = [regex]::Replace($text, 'public static final String DOWNLOAD_URL = "[^"]*";', "public static final String DOWNLOAD_URL = `"$url`";")
-    Set-Content -NoNewline -Encoding UTF8 $loader $text
+    [IO.File]::WriteAllText($loader, $text, (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "Patched $loader"
     Push-Location $modRoot
     & .\gradlew.bat build --offline -q
